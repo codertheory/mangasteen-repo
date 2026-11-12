@@ -1,12 +1,54 @@
 /**
  * @name Mangago (Beta)
- * @version 1.12
+ * @version 1.13
  * @lang en
- * @iconUrl https://www.mangago.me/favicon.ico
+ * @iconUrl https://www.mangago.zone/favicon.ico
  */
 
-const DOMAIN = 'mangago.me';
+// www.mangago.me sits behind a Cloudflare challenge that non-browser clients can't pass
+// (HTTP 403), so every request goes to the .zone mirror. Library entries saved from the
+// old .me days still hold .me URLs; toZoneUrl() rewrites those on the way out.
+const DOMAIN = 'mangago.zone';
 const BASE_URL = 'https://www.' + DOMAIN;
+const LEGACY_HOST_RE = /^https?:\/\/(?:www\.)?mangago\.me(?=[\/?#]|$)/i;
+
+// Max simultaneous requests inside this source. The host's token bucket
+// (maxRequestsPerSecond) still paces them, this just bounds the pending promises.
+const CONCURRENCY = 4;
+
+function toZoneUrl(url) {
+    return url ? url.replace(LEGACY_HOST_RE, BASE_URL) : url;
+}
+
+// Fetches `url` from the .zone mirror. A legacy .me URL is rewritten first; if the
+// rewritten request fails (error or HTTP >= 400) the original URL is tried as before.
+async function fetchPage(url) {
+    const zoneUrl = toZoneUrl(url);
+    if (zoneUrl === url) return await httpGet(url, { headers: defaultHeaders() });
+    try {
+        const response = await httpGet(zoneUrl, { headers: defaultHeaders() });
+        if (!response.status || response.status < 400) return response;
+    } catch (e) {
+        console.log("zone fetch failed for " + zoneUrl + ": " + e);
+    }
+    return await httpGet(url, { headers: defaultHeaders() });
+}
+
+// Runs fn over items with at most `limit` in flight, keeping result order.
+async function mapLimit(items, limit, fn) {
+    const results = new Array(items.length);
+    let next = 0;
+    async function worker() {
+        while (next < items.length) {
+            const i = next++;
+            results[i] = await fn(items[i], i);
+        }
+    }
+    const workers = [];
+    for (let i = 0; i < Math.min(limit, items.length); i++) workers.push(worker());
+    await Promise.all(workers);
+    return results;
+}
 
 /**
  * @typedef {Object} KsoupElement
@@ -84,7 +126,9 @@ async function getPopularManga(page, options) {
         const p = page > 0 ? page : 1;
         const url = BASE_URL + '/genre/all/' + p + '/?f=1&o=1&sortby=view&e=' + excludedGenres(options);
         const html = (await httpGet(url, { headers: defaultHeaders() })).body;
-        return parseMangaList(html);
+        // The .zone genre listing carries no titles (cards are just /work/<id>/ + cover),
+        // so each title is filled in from the work page's slug.
+        return await hydrateTitles(parseMangaList(html, true));
     } catch (error) {
         console.log("Error fetching popular manga: " + error);
         return [];
@@ -97,7 +141,8 @@ async function getPopularManga(page, options) {
 async function getLatestManga(page, options) {
     try {
         const p = page > 0 ? page : 1;
-        const url = BASE_URL + '/genre/all/' + p + '/?f=1&o=1&sortby=update_date&e=' + excludedGenres(options);
+        // /list/latest/ (unlike the genre listing) keeps titles and genres on the .zone mirror.
+        const url = BASE_URL + '/list/latest/all/' + p + '/';
         const html = (await httpGet(url, { headers: defaultHeaders() })).body;
         return parseMangaList(html);
     } catch (error) {
@@ -124,7 +169,29 @@ async function searchManga(query, page) {
     }
 }
 
-function parseMangaList(html) {
+// Popular cards have no title on .zone. The work page's `var mid="<slug>"` gives the
+// manga's slug, which is a readable title once the underscores become spaces.
+function titleFromSlug(slug) {
+    return slug.replace(/_+/g, ' ').trim().replace(/\b([a-z])/g, c => c.toUpperCase());
+}
+
+async function hydrateTitles(items) {
+    await mapLimit(items, CONCURRENCY, async (item) => {
+        if (item.title) return;
+        const id = (item.url.match(/\/work\/(\d+)/) || [])[1] || "";
+        try {
+            const body = (await httpGet(item.url, { headers: defaultHeaders() })).body;
+            const mid = body.match(/var\s+mid\s*=\s*["']([^"']+)["']/);
+            item.title = mid ? titleFromSlug(mid[1]) : "";
+        } catch (e) {
+            console.log("title lookup failed for " + item.url + ": " + e);
+        }
+        if (!item.title) item.title = "Manga #" + id;
+    });
+    return items;
+}
+
+function parseMangaList(html, allowUntitled) {
     const items = ksoupSelect(html, ".updatesli, .pic_list > li");
     const results = [];
     for (const item of items) {
@@ -139,8 +206,11 @@ function parseMangaList(html) {
             coverUrl = imgEl.attr["data-src"] || imgEl.attr["src"] || "";
             coverUrl = absolutize(coverUrl);
         }
-        if (title && href) {
-            results.push({
+        let genres = [];
+        const genreEl = ksoupSelect(item.outerHtml, ".row-2 .gray")[0];
+        if (genreEl) genres = genreEl.text.split(",").map(g => g.trim()).filter(Boolean);
+        if (href && (title || allowUntitled)) {
+            const entry = {
                 title: title.trim(),
                 url: href,
                 coverUrl: coverUrl,
@@ -148,7 +218,9 @@ function parseMangaList(html) {
                 description: "",
                 author: "",
                 artist: ""
-            });
+            };
+            if (genres.length > 0) entry.genres = genres;
+            results.push(entry);
         }
     }
     return results;
@@ -159,9 +231,22 @@ function parseMangaList(html) {
  */
 async function getMangaDetails(url) {
     try {
-        const response = await httpGet(url, { headers: defaultHeaders() });
-        const html = response.body;
-        const manga = parseMangaDetailsFromHtml(html, response.url || url);
+        let html = (await fetchPage(url)).body;
+        // /work/<id>/ pages have an empty <h1> and no cover alt on .zone. The slug in
+        // `var mid` leads to /read-manga/<slug>/, which carries the real title.
+        if (!detailsTitle(html)) {
+            const mid = html.match(/var\s+mid\s*=\s*["']([^"']+)["']/);
+            if (mid) {
+                try {
+                    html = (await httpGet(BASE_URL + '/read-manga/' + mid[1] + '/', { headers: defaultHeaders() })).body;
+                } catch (e) {
+                    console.log("read-manga lookup failed for " + mid[1] + ": " + e);
+                }
+            }
+        }
+        // Keep the URL the app asked for: it is the library entry's identity, so a legacy
+        // .me URL must come back as the same .me URL, not the .zone one it was fetched from.
+        const manga = parseMangaDetailsFromHtml(html, url);
         const chapters = parseChapters(html);
         // Mangago's details page doesn't expose an explicit "last update" field, so
         // the latest chapter's uploadDate is the best available proxy. Chapters are
@@ -176,8 +261,18 @@ async function getMangaDetails(url) {
     }
 }
 
-function parseMangaDetailsFromHtml(html, sourceUrl) {
+// The .zone mirror leaves <h1> empty and puts the title in the cover's alt, usually with
+// a trailing "(Yaoi)"-style tag the site's own listings don't show.
+function detailsTitle(html) {
     const titleEl = ksoupSelect(html, ".w-title h1")[0];
+    const fromH1 = titleEl ? titleEl.text.trim() : "";
+    if (fromH1) return fromH1;
+    const coverImg = ksoupSelect(html, "#information img")[0];
+    const alt = coverImg ? (coverImg.attr["alt"] || "").trim() : "";
+    return alt.replace(/\s*\((?:Yaoi|Yuri|Shounen Ai|Shoujo Ai|Smut|Adult|Webtoons?)\)\s*$/i, '').trim();
+}
+
+function parseMangaDetailsFromHtml(html, sourceUrl) {
     const infoEls = ksoupSelect(html, "#information");
     let coverUrl = "";
     let description = "";
@@ -228,6 +323,17 @@ function parseMangaDetailsFromHtml(html, sourceUrl) {
             }
         }
 
+        // The .zone mirror drops .manga_summary; the page's og:description meta is the
+        // same blurb (double-encoded, so a few entities survive as literal text).
+        if (!description) {
+            const meta = ksoupSelect(html, 'meta[property="og:description"]')[0];
+            if (meta) {
+                description = (meta.attr["content"] || "")
+                    .replace(/&(?:rsquo|lsquo);/g, "'").replace(/&(?:rdquo|ldquo|quot);/g, '"')
+                    .replace(/&amp;/g, "&").replace(/\s+/g, ' ').trim();
+            }
+        }
+
         if (alternative) {
             description = description
                 ? (description + "\n\nAlternative: " + alternative)
@@ -236,7 +342,7 @@ function parseMangaDetailsFromHtml(html, sourceUrl) {
     }
 
     return {
-        title: titleEl ? titleEl.text.trim() : "",
+        title: detailsTitle(html),
         url: sourceUrl || "",
         coverUrl: coverUrl,
         status: status,
@@ -253,7 +359,7 @@ function parseMangaDetailsFromHtml(html, sourceUrl) {
  */
 async function getChapterList(url) {
     try {
-        const html = (await httpGet(url, { headers: defaultHeaders() })).body;
+        const html = (await fetchPage(url)).body;
         return parseChapters(html);
     } catch (error) {
         console.log("Error getting chapter list: " + error);
@@ -346,8 +452,8 @@ function parseChapters(html) {
  */
 async function getPageList(url) {
     try {
-        const response = await httpGet(url, { headers: defaultHeaders() });
-        return await getChapterImageUrls(response.body, response.url || url);
+        const response = await fetchPage(url);
+        return await getChapterImageUrls(response.body, response.url || toZoneUrl(url));
     } catch (error) {
         console.log("Error getting page list: " + error);
         return [];
@@ -401,21 +507,33 @@ async function getChapterImageUrls(html, startUrl) {
         const currentPage = currentPageMatch ? parseInt(currentPageMatch[1], 10) : 1;
         let stride = 0;
         if (nextUrlMatch) {
-            const np = nextUrlMatch[1].match(/\/(\d+)\/?$/);
+            const np = nextUrlMatch[1].match(/(?:\/|pg-)(\d+)\/?$/);
             if (np) stride = parseInt(np[1], 10) - currentPage;
         }
         if (curlMatch && stride > 0) {
             const template = curlMatch[1];
             let origin = BASE_URL;
             try { origin = new URL(startUrl).origin; } catch (_) {}
+            const pageUrls = [];
             for (let pg = currentPage + stride; pg <= totalPages; pg += stride) {
-                const pageUrl = origin + template.replace("{page}", String(pg));
-                const resp = await httpGet(pageUrl, { headers: defaultHeaders() });
-                const chunk = decryptChunk(resp.body);
+                pageUrls.push(origin + template.replace("{page}", String(pg)));
+            }
+            // Chunks are independent, so fetch them concurrently (CONCURRENCY at a time)
+            // and merge by array index afterwards. A failed chunk only leaves its own
+            // slots empty instead of sinking the whole chapter.
+            const chunks = await mapLimit(pageUrls, CONCURRENCY, async (pageUrl) => {
+                try {
+                    const resp = await httpGet(pageUrl, { headers: defaultHeaders() });
+                    return decryptChunk(resp.body);
+                } catch (e) {
+                    console.log("chunk fetch failed for " + pageUrl + ": " + e);
+                    return [];
+                }
+            });
+            for (const chunk of chunks) {
                 for (let i = 0; i < chunk.length && i < collected.length; i++) {
                     if (chunk[i] !== "" && collected[i] === "") collected[i] = chunk[i];
                 }
-                if (realCount(collected) >= totalPages) break;
             }
         }
     }

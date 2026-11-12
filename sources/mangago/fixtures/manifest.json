@@ -1,26 +1,31 @@
 [
   {
-    "url": "https://www.mangago.me/genre/all/1/?f=1&o=1&sortby=view&e=",
+    "url": "https://www.mangago.zone/genre/all/1/?f=1&o=1&sortby=view&e=",
     "method": "GET",
     "response": "popular_page1.html"
   },
   {
-    "url": "https://www.mangago.me/genre/all/1/?f=1&o=1&sortby=update_date&e=",
+    "url": "https://www.mangago.zone/list/latest/all/1/",
     "method": "GET",
     "response": "latest_page1.html"
   },
   {
-    "url": "https://www.mangago.me/r/l_search/",
+    "url": "https://www.mangago.zone/r/l_search/?name=solo leveling&page=1",
     "method": "GET",
     "response": "search_solo_leveling.html"
   },
   {
-    "url": "https://www.mangago.me/read-manga/cherry_blossoms_after_winter/",
+    "url": "https://www.mangago.zone/read-manga/cherry_blossoms_after_winter/",
     "method": "GET",
     "response": "details_cherry_blossoms.html"
   },
   {
-    "url": "https://www.mangago.me/read-manga/cherry_blossoms_after_winter/nbt/br_chapter-363444/pg-1/",
+    "url": "https://www.mangago.zone/work/31163/",
+    "method": "GET",
+    "response": "details_work_31163.html"
+  },
+  {
+    "url": "https://www.mangago.zone/read-manga/cherry_blossoms_after_winter/nbt/br_chapter-363444/pg-1/",
     "method": "GET",
     "response": "chapter_cherry_156.html"
   },
@@ -29,10 +34,274 @@
     "method": "GET",
     "response": "chapter_cherry_156.js"
   },
-  { "url": "https://www.mangago.zone/chapter/77774/1943786/", "method": "GET", "response": "chapter_zone_77774.html" },
-    { "url": "https://www.mangago.zone/chapter/69032/2233326/",     "method": "GET", "response": "chapter_zone_2233326_p1.html" },
-  { "url": "https://www.mangago.zone/chapter/69032/2233326/6/",   "method": "GET", "response": "chapter_zone_2233326_p6.html" },
-  { "url": "https://www.mangago.zone/chapter/69032/2233326/11/",  "method": "GET", "response": "chapter_zone_2233326_p11.html" },
-  { "url": "https://www.mangago.zone/chapter/69032/2233326/16/",  "method": "GET", "response": "chapter_zone_2233326_p16.html" },
-  { "url": "https://www.mangago.zone/chapter/69032/2233326/21/",  "method": "GET", "response": "chapter_zone_2233326_p21.html" }
+  {
+    "url": "https://www.mangago.zone/chapter/77774/1943786/",
+    "method": "GET",
+    "response": "chapter_zone_77774.html"
+  },
+  {
+    "url": "https://www.mangago.zone/chapter/69032/2233326/",
+    "method": "GET",
+    "response": "chapter_zone_2233326_p1.html"
+  },
+  {
+    "url": "https://www.mangago.zone/chapter/69032/2233326/6/",
+    "method": "GET",
+    "response": "chapter_zone_2233326_p6.html"
+  },
+  {
+    "url": "https://www.mangago.zone/chapter/69032/2233326/11/",
+    "method": "GET",
+    "response": "chapter_zone_2233326_p11.html"
+  },
+  {
+    "url": "https://www.mangago.zone/chapter/69032/2233326/16/",
+    "method": "GET",
+    "response": "chapter_zone_2233326_p16.html"
+  },
+  {
+    "url": "https://www.mangago.zone/chapter/69032/2233326/21/",
+    "method": "GET",
+    "response": "chapter_zone_2233326_p21.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/22769/",
+    "method": "GET",
+    "response": "work_stubs/work_22769.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/23177/",
+    "method": "GET",
+    "response": "work_stubs/work_23177.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/28220/",
+    "method": "GET",
+    "response": "work_stubs/work_28220.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/28293/",
+    "method": "GET",
+    "response": "work_stubs/work_28293.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/28482/",
+    "method": "GET",
+    "response": "work_stubs/work_28482.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/29425/",
+    "method": "GET",
+    "response": "work_stubs/work_29425.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/31034/",
+    "method": "GET",
+    "response": "work_stubs/work_31034.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/31387/",
+    "method": "GET",
+    "response": "work_stubs/work_31387.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/31439/",
+    "method": "GET",
+    "response": "work_stubs/work_31439.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/31618/",
+    "method": "GET",
+    "response": "work_stubs/work_31618.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/31627/",
+    "method": "GET",
+    "response": "work_stubs/work_31627.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/31897/",
+    "method": "GET",
+    "response": "work_stubs/work_31897.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/32662/",
+    "method": "GET",
+    "response": "work_stubs/work_32662.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/33126/",
+    "method": "GET",
+    "response": "work_stubs/work_33126.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/33344/",
+    "method": "GET",
+    "response": "work_stubs/work_33344.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/33582/",
+    "method": "GET",
+    "response": "work_stubs/work_33582.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/33974/",
+    "method": "GET",
+    "response": "work_stubs/work_33974.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/34199/",
+    "method": "GET",
+    "response": "work_stubs/work_34199.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/34610/",
+    "method": "GET",
+    "response": "work_stubs/work_34610.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/34647/",
+    "method": "GET",
+    "response": "work_stubs/work_34647.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/34817/",
+    "method": "GET",
+    "response": "work_stubs/work_34817.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/34831/",
+    "method": "GET",
+    "response": "work_stubs/work_34831.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35016/",
+    "method": "GET",
+    "response": "work_stubs/work_35016.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35068/",
+    "method": "GET",
+    "response": "work_stubs/work_35068.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35134/",
+    "method": "GET",
+    "response": "work_stubs/work_35134.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35152/",
+    "method": "GET",
+    "response": "work_stubs/work_35152.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35252/",
+    "method": "GET",
+    "response": "work_stubs/work_35252.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35340/",
+    "method": "GET",
+    "response": "work_stubs/work_35340.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35591/",
+    "method": "GET",
+    "response": "work_stubs/work_35591.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35921/",
+    "method": "GET",
+    "response": "work_stubs/work_35921.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35971/",
+    "method": "GET",
+    "response": "work_stubs/work_35971.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/35990/",
+    "method": "GET",
+    "response": "work_stubs/work_35990.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/36710/",
+    "method": "GET",
+    "response": "work_stubs/work_36710.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/37025/",
+    "method": "GET",
+    "response": "work_stubs/work_37025.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/37210/",
+    "method": "GET",
+    "response": "work_stubs/work_37210.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/37830/",
+    "method": "GET",
+    "response": "work_stubs/work_37830.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/37922/",
+    "method": "GET",
+    "response": "work_stubs/work_37922.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/38044/",
+    "method": "GET",
+    "response": "work_stubs/work_38044.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/38357/",
+    "method": "GET",
+    "response": "work_stubs/work_38357.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/38442/",
+    "method": "GET",
+    "response": "work_stubs/work_38442.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/39551/",
+    "method": "GET",
+    "response": "work_stubs/work_39551.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/40318/",
+    "method": "GET",
+    "response": "work_stubs/work_40318.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/41890/",
+    "method": "GET",
+    "response": "work_stubs/work_41890.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/42563/",
+    "method": "GET",
+    "response": "work_stubs/work_42563.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/43437/",
+    "method": "GET",
+    "response": "work_stubs/work_43437.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/43906/",
+    "method": "GET",
+    "response": "work_stubs/work_43906.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/45912/",
+    "method": "GET",
+    "response": "work_stubs/work_45912.html"
+  },
+  {
+    "url": "https://www.mangago.zone/work/50595/",
+    "method": "GET",
+    "response": "work_stubs/work_50595.html"
+  }
 ]

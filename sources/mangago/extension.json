@@ -1,8 +1,8 @@
 {
   "name": "Mangago (Beta)",
-  "version": "1.12",
+  "version": "1.13",
   "lang": "en",
-  "iconUrl": "https://www.mangago.me/favicon.ico",
+  "iconUrl": "https://www.mangago.zone/favicon.ico",
   "icon": "mangago.png",
   "apiVersion": 1,
   "hostAllowlist": [
@@ -24,7 +24,7 @@
     "descrambler"
   ],
   "nsfw": true,
-  "maxRequestsPerSecond": 2,
+  "maxRequestsPerSecond": 4,
   "cachePolicy": {
     "getPopularManga": 300,
     "getLatestManga": 120,

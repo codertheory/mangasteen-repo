@@ -179,10 +179,11 @@ async function fetchSeriesPage(slug, page) {
 }
 
 function toChapter(slug, ch) {
+    const n = parseFloat(ch.number);
     return {
         name: 'Chapter ' + ch.number + (ch.title && String(ch.title) !== String(ch.number) ? ' - ' + ch.title : ''),
         url: seriesUrl(slug) + '/chapter/' + ch.number,
-        number: parseFloat(ch.number),
+        number: isNaN(n) ? -1 : n,
         uploadDate: parseIsoDate(ch.publishedAt)
     };
 }

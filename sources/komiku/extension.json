@@ -1,0 +1,19 @@
+{
+  "name": "Komiku (Beta)",
+  "version": "1.0",
+  "lang": "id",
+  "iconUrl": "https://komiku.org/favicon.ico",
+  "apiVersion": 1,
+  "hostAllowlist": [
+    "komiku.org",
+    ".komiku.org"
+  ],
+  "capabilities": [],
+  "nsfw": false,
+  "maxRequestsPerSecond": 2,
+  "cachePolicy": {
+    "getPopularManga": 300,
+    "getLatestManga": 120,
+    "getChapterList": 600
+  }
+}

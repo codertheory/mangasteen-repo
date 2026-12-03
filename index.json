@@ -2,6 +2,22 @@
   "formatVersion": 1,
   "sources": [
     {
+      "path": "sources/komiku",
+      "name": "Komiku (Beta)",
+      "version": "1.0",
+      "hash": "sha256-6172b93162b685c5d5a98ec0130bb0b5992ca0401006d07df5a482f99b0be8f3",
+      "files": [
+        "extension.json",
+        "main.js",
+        "main.js.sig"
+      ],
+      "fileHashes": {
+        "extension.json": "a7f20b37e23fa147ec842120be33872d2900a7cf0699b32656bda088111222b2",
+        "main.js": "cee1ad6d7c82216b64dcf2966475d40e62e662da3158c0ba84d7ecc7e72edc98",
+        "main.js.sig": "1fb9f967d0921e38d3b08a2e837dd1a7aa03d2821170d8d52fa2f04627d57f1c"
+      }
+    },
+    {
       "path": "sources/mangaKatana",
       "name": "MangaKatana (Beta)",
       "version": "1.8",

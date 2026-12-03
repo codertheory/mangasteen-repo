@@ -1,0 +1,7 @@
+[
+  { "url": "https://api.komiku.org/manga/?orderby=meta_value_num&meta_key=_views", "method": "GET", "response": "popular_p1.html" },
+  { "url": "https://api.komiku.org/manga/?orderby=modified", "method": "GET", "response": "latest_p1.html" },
+  { "url": "https://api.komiku.org/manga/?s=one%20piece&post_type=manga", "method": "GET", "response": "search_one_piece.html" },
+  { "url": "https://komiku.org/manga/komik-one-piece-indo/", "method": "GET", "response": "details_one_piece.html" },
+  { "url": "https://komiku.org/one-piece-chapter-1200/", "method": "GET", "response": "pages_one_piece_ch1200.html" }
+]

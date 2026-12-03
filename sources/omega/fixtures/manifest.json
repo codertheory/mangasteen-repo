@@ -1,0 +1,8 @@
+[
+  { "url": "https://api.omegascans.org/query?series_type=Comic&perPage=20&order=desc&orderBy=total_views&page=1", "method": "GET", "response": "popular_p1.json" },
+  { "url": "https://api.omegascans.org/query?series_type=Comic&perPage=20&order=desc&orderBy=latest&page=1", "method": "GET", "response": "latest_p1.json" },
+  { "url": "https://api.omegascans.org/query?series_type=Comic&perPage=20&order=desc&orderBy=latest&page=1&query_string=big%20shot", "method": "GET", "response": "search_bigshot.json" },
+  { "url": "https://api.omegascans.org/series/big-shot", "method": "GET", "response": "series_bigshot.json" },
+  { "url": "https://api.omegascans.org/chapter/query?page=1&perPage=10000&series_id=821", "method": "GET", "response": "chapters_bigshot.json" },
+  { "url": "https://api.omegascans.org/chapter/big-shot/chapter-1", "method": "GET", "response": "pages_bigshot_ch1.json" }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "Omega Scans (Beta)",
+  "version": "1.0",
+  "lang": "en",
+  "iconUrl": "https://omegascans.org/favicon.ico",
+  "apiVersion": 1,
+  "hostAllowlist": [
+    "omegascans.org",
+    ".omegascans.org"
+  ],
+  "capabilities": ["blurUntaggedCovers"],
+  "nsfw": true,
+  "maxRequestsPerSecond": 2,
+  "cachePolicy": {
+    "getPopularManga": 300,
+    "getLatestManga": 120,
+    "getChapterList": 600
+  }
+}

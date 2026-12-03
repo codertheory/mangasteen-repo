@@ -1,0 +1,9 @@
+[
+  { "name": "popular_page1", "function": "getPopularManga", "args": [1] },
+  { "name": "latest_page1", "function": "getLatestManga", "args": [1] },
+  { "name": "latest_page1_hide_adult", "function": "getLatestManga", "args": [1, {"hideAdult": true}] },
+  { "name": "search_sss", "function": "searchManga", "args": ["sss", 1] },
+  { "name": "details_sss", "function": "getMangaDetails", "args": ["https://vortexscans.org/series/sss-class-revival-hunter"] },
+  { "name": "chapters_sss", "function": "getChapterList", "args": ["https://vortexscans.org/series/sss-class-revival-hunter"] },
+  { "name": "pages_sss_ch1", "function": "getPageList", "args": ["https://vortexscans.org/series/sss-class-revival-hunter/chapter-1"] }
+]

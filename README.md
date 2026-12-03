@@ -11,6 +11,7 @@ A source extension repository for **[Mangasteen](https://github.com/codertheory/
 | **Weeb Central** | EN | No | Full catalog, search, reader |
 | **MangaDex** | EN | Yes | Full catalog, search, reader — official public API |
 | **MangaBuddy** | EN | Yes | Full catalog, search, reader — popular is homepage-ranked (single page) |
+| **Mgeko** | EN | No | Full catalog, search, reader — Spicy Filter excludes the site's Mature tag |
 
 > **Removed:** the former **Comizy** source (ex-MangaBuddy backend) was dropped — the site pivoted to mostly adult content after squatting the MangaBuddy domain swap.
 

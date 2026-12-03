@@ -12,6 +12,7 @@ A source extension repository for **[Mangasteen](https://github.com/codertheory/
 | **MangaDex** | EN | Yes | Full catalog, search, reader — official public API |
 | **MangaBuddy** | EN | Yes | Full catalog, search, reader — popular is homepage-ranked (single page) |
 | **Komiku** | ID | No | Full catalog, search, reader — Indonesian; Spicy Filter not applied server-side |
+| **VortexScans** | EN | No | Full catalog, search, reader; locked early-access chapters list but have no pages |
 
 > **Removed:** the former **Comizy** source (ex-MangaBuddy backend) was dropped — the site pivoted to mostly adult content after squatting the MangaBuddy domain swap.
 

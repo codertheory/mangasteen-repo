@@ -2,6 +2,22 @@
   "formatVersion": 1,
   "sources": [
     {
+      "path": "sources/elftoon",
+      "name": "Elf Toon (Beta)",
+      "version": "1.0",
+      "hash": "sha256-4c14621404864ead721445fdc3a7c3f5beecdfa4c9815229cc72881aeae077ea",
+      "files": [
+        "extension.json",
+        "main.js",
+        "main.js.sig"
+      ],
+      "fileHashes": {
+        "extension.json": "74e0112863a326d3001e62a46946d256ad465deb831e84e87877cc629ebb6588",
+        "main.js": "457da648655890d61f6bc1aac04778a51aef24112653ba4623bc08fa8fa84d30",
+        "main.js.sig": "4cb32841aefe7f867977f4911287863e29546c358f384ce455d30e6c7510a6be"
+      }
+    },
+    {
       "path": "sources/komiku",
       "name": "Komiku (Beta)",
       "version": "1.0",

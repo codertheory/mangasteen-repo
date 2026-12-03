@@ -5,7 +5,7 @@
       "path": "sources/elftoon",
       "name": "Elf Toon (Beta)",
       "version": "1.0",
-      "hash": "sha256-4c14621404864ead721445fdc3a7c3f5beecdfa4c9815229cc72881aeae077ea",
+      "hash": "sha256-8e2a2862f34e449785e05e6fe293303d73d3e45eaea52c9375cfee2d3fe67e58",
       "files": [
         "extension.json",
         "main.js",
@@ -13,8 +13,8 @@
       ],
       "fileHashes": {
         "extension.json": "74e0112863a326d3001e62a46946d256ad465deb831e84e87877cc629ebb6588",
-        "main.js": "457da648655890d61f6bc1aac04778a51aef24112653ba4623bc08fa8fa84d30",
-        "main.js.sig": "4cb32841aefe7f867977f4911287863e29546c358f384ce455d30e6c7510a6be"
+        "main.js": "d5e9d1985e3047dd3b23fbd53d58ab3c1ff4f39114d62d77a27416d27754272e",
+        "main.js.sig": "f0235f9c7d2aedfd22160b95ed466e23cf59cdc24b02211ee4362a23012a2935"
       }
     },
     {

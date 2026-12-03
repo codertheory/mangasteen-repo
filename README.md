@@ -16,6 +16,7 @@ A source extension repository for **[Mangasteen](https://github.com/codertheory/
 | **VortexScans** | EN | No | Full catalog, search, reader; locked early-access chapters list but have no pages |
 | **Mgeko** | EN | No | Full catalog, search, reader — Spicy Filter excludes the site's Mature tag |
 | **Mgeko** | EN | No | Full catalog, search, reader — listings carry no genres; adult exclusion is server-side only, via `exclude_genres=Mature` |
+| **Omega Scans** | EN | Yes | Full catalog, search, reader; almost entirely adult, every title tagged Adult (hidden by the Spicy Filter) |
 
 > **Removed:** the former **Comizy** source (ex-MangaBuddy backend) was dropped — the site pivoted to mostly adult content after squatting the MangaBuddy domain swap.
 

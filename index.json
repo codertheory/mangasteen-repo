@@ -118,6 +118,22 @@
       }
     },
     {
+      "path": "sources/omega",
+      "name": "Omega Scans (Beta)",
+      "version": "1.0",
+      "hash": "sha256-a69dcf86d96b667a6b82691b2859b9c9ba0d442b1cdc0d14118864d4d3dbb458",
+      "files": [
+        "extension.json",
+        "main.js",
+        "main.js.sig"
+      ],
+      "fileHashes": {
+        "extension.json": "84860e2af22a8d680150740135847799e25140edbd369b4f82907bea65440d2d",
+        "main.js": "a64761bd7a42277be09477bb7d360be0769427aecd40685a84af02f045f30b34",
+        "main.js.sig": "a8d3caa407f655c16f2c753f44265b980d652602a9d007d1a8d62d7c658dfcf2"
+      }
+    },
+    {
       "path": "sources/vortex",
       "name": "VortexScans (Beta)",
       "version": "1.0",

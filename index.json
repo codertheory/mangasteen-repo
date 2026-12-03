@@ -89,7 +89,7 @@
       "path": "sources/mgeko",
       "name": "Mgeko (Beta)",
       "version": "1.0",
-      "hash": "sha256-b0a1ccd33d50d6a11eb35993455696bdc10e17a10cbce80b2b5738a90a493a91",
+      "hash": "sha256-2a8d6cce4e85caeb80483772a35c040824433bbe07feeeea2d412ee8b86231d7",
       "files": [
         "extension.json",
         "main.js",
@@ -97,8 +97,8 @@
       ],
       "fileHashes": {
         "extension.json": "5d6f005a2a1d9fba428c07583e082d4a47a11fb83533a849a7a8003ddbebfa60",
-        "main.js": "04881e7ead19df684a45524e81b87c64d2b2210eed65d4546aae4f008a4da37a",
-        "main.js.sig": "b301f14d7d9b7402c9268d7fd4f4844b0387b0604f43f9f6190b0496d0b6e5cb"
+        "main.js": "5f660259b93bc6466977728fd7c52dad5bc12b3e5662129b70a88b43a2a04bc0",
+        "main.js.sig": "a494c8d0c243b113b606be167d878911a32dbbb20feae0b4a671a265d7421b7a"
       }
     },
     {

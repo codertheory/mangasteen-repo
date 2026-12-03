@@ -1,0 +1,9 @@
+[
+  { "name": "popular_page1", "function": "getPopularManga", "args": [1] },
+  { "name": "latest_page1", "function": "getLatestManga", "args": [1] },
+  { "name": "latest_page1_hide_adult", "function": "getLatestManga", "args": [1, {"hideAdult": true}] },
+  { "name": "search_solo", "function": "searchManga", "args": ["solo", 1] },
+  { "name": "details_infinite", "function": "getMangaDetails", "args": ["https://elftoon.net/series/comic/infinite-evolution-from-zero"] },
+  { "name": "chapters_infinite", "function": "getChapterList", "args": ["https://elftoon.net/series/comic/infinite-evolution-from-zero"] },
+  { "name": "pages_infinite_ch1", "function": "getPageList", "args": ["https://elftoon.net/series/comic/infinite-evolution-from-zero/chapter/1"] }
+]

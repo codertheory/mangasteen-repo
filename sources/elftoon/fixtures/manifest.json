@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://elftoon.net/api/series?page=1&sort=popular",
+    "method": "GET",
+    "response": "popular_p1.json"
+  },
+  {
+    "url": "https://elftoon.net/api/series?page=1&sort=latest",
+    "method": "GET",
+    "response": "latest_p1.json"
+  },
+  {
+    "url": "https://elftoon.net/api/search?q=solo",
+    "method": "GET",
+    "response": "search_solo.json"
+  },
+  {
+    "url": "https://elftoon.net/series/comic/infinite-evolution-from-zero",
+    "method": "GET",
+    "response": "details_p1.html"
+  },
+  {
+    "url": "https://elftoon.net/series/comic/infinite-evolution-from-zero?page=2",
+    "method": "GET",
+    "response": "details_p2.html"
+  },
+  {
+    "url": "https://elftoon.net/series/comic/infinite-evolution-from-zero/chapter/1",
+    "method": "GET",
+    "response": "pages_ch1.html"
+  }
+]

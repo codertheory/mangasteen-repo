@@ -9,6 +9,7 @@ A source extension repository for **[Mangasteen](https://github.com/codertheory/
 | **MangaKatana** | EN | No | Full catalog, search, reader |
 | **Mangago** | EN | No | Full catalog, search, reader — uses client-side image descrambling |
 | **Weeb Central** | EN | No | Full catalog, search, reader |
+| **Elf Toon** | EN | No | Catalog, search, reader; coin-locked chapters are hidden, search is one page |
 | **MangaDex** | EN | Yes | Full catalog, search, reader — official public API |
 | **MangaBuddy** | EN | Yes | Full catalog, search, reader — popular is homepage-ranked (single page) |
 

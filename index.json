@@ -86,6 +86,22 @@
       }
     },
     {
+      "path": "sources/vortex",
+      "name": "VortexScans (Beta)",
+      "version": "1.0",
+      "hash": "sha256-f4224f1d101004d3d4ddc89776736f642240674e9efba99eb97e1592eb973fb4",
+      "files": [
+        "extension.json",
+        "main.js",
+        "main.js.sig"
+      ],
+      "fileHashes": {
+        "extension.json": "2cc06b3b82f5dde89c9bc917c5c515d237702fb971cc08508165b0c2c48655d4",
+        "main.js": "3af61dd3e69ba06c441d8969748888d8cdacba518238328e8ac96afd5f9bc3d7",
+        "main.js.sig": "8339d5b297dc5235e002e03a9e26bea642f39c19b175a61dc26b15807404798e"
+      }
+    },
+    {
       "path": "sources/weebcentral",
       "name": "Weeb Central (Beta)",
       "version": "1.1",

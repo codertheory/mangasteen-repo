@@ -1,0 +1,8 @@
+[
+  { "name": "popular_page1", "function": "getPopularManga", "args": [1] },
+  { "name": "latest_page1", "function": "getLatestManga", "args": [1] },
+  { "name": "search_one_piece", "function": "searchManga", "args": ["one piece", 1] },
+  { "name": "details_one_piece", "function": "getMangaDetails", "args": ["https://komiku.org/manga/komik-one-piece-indo/"] },
+  { "name": "chapters_one_piece", "function": "getChapterList", "args": ["https://komiku.org/manga/komik-one-piece-indo/"] },
+  { "name": "pages_one_piece", "function": "getPageList", "args": ["https://komiku.org/one-piece-chapter-1200/"] }
+]

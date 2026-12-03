@@ -12,6 +12,9 @@
 // cards. Details come from /manga/<slug>/, the full chapter list from
 // /manga/<slug>/all-chapters/ (the info page stops at 50 rows), and pages from
 // the /reader/ page (`img.mgr-page`, minus the trailing credits banner).
+//
+// Listing cards show no tags, so listings carry no genres. Adult exclusion is
+// server-side only: options.hideAdult adds exclude_genres=Mature to the request.
 
 const BASE_URL = 'https://www.mgeko.cc';
 

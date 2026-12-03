@@ -1,0 +1,9 @@
+[
+  { "url": "https://www.mgeko.cc/browse-comics/data/?sort=popular_all_time&page=1", "method": "GET", "response": "popular_p1.json" },
+  { "url": "https://www.mgeko.cc/browse-comics/data/?sort=latest&page=1", "method": "GET", "response": "latest_p1.json" },
+  { "url": "https://www.mgeko.cc/browse-comics/data/?sort=latest&page=1&exclude_genres=Mature", "method": "GET", "response": "latest_p1_hide_adult.json" },
+  { "url": "https://www.mgeko.cc/browse-comics/data/?q=solo%20leveling&page=1", "method": "GET", "response": "search_solo_leveling.json" },
+  { "url": "https://www.mgeko.cc/manga/sl-ragnorak-x1/", "method": "GET", "response": "details_sl_ragnarok.html" },
+  { "url": "https://www.mgeko.cc/manga/sl-ragnorak-x1/all-chapters/", "method": "GET", "response": "chapters_sl_ragnarok.html" },
+  { "url": "https://www.mgeko.cc/reader/en/sl-ragnorak-x1-chapter-76-eng-li/", "method": "GET", "response": "pages_sl_ragnarok_ch76.html" }
+]

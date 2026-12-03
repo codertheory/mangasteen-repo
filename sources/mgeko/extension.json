@@ -1,0 +1,21 @@
+{
+  "name": "Mgeko (Beta)",
+  "version": "1.0",
+  "lang": "en",
+  "iconUrl": "https://www.mgeko.cc/favicon.ico",
+  "apiVersion": 1,
+  "hostAllowlist": [
+    "mgeko.cc",
+    ".mgeko.cc",
+    "imgsrv5.com",
+    ".imgsrv5.com"
+  ],
+  "capabilities": [],
+  "nsfw": false,
+  "maxRequestsPerSecond": 2,
+  "cachePolicy": {
+    "getPopularManga": 300,
+    "getLatestManga": 120,
+    "getChapterList": 600
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "MangaKatana (Beta)",
-  "version": "1.8",
+  "version": "1.9",
   "lang": "en",
   "iconUrl": "https://mangakatana.com/static/img/fav.png",
   "icon": "mangakatana.png",
@@ -11,7 +11,7 @@
   ],
   "capabilities": [],
   "nsfw": false,
-  "maxRequestsPerSecond": 2,
+  "maxRequestsPerSecond": 1,
   "cachePolicy": {
     "getPopularManga": 300,
     "getLatestManga": 120,

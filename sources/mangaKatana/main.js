@@ -1,6 +1,6 @@
 /**
  * @name MangaKatana (Beta)
- * @version 1.8
+ * @version 1.9
  * @lang en
  * @iconUrl https://mangakatana.com/static/img/fav.png
  */
@@ -45,6 +45,27 @@ const ksoupSelect = globalThis.ksoupSelect || function (html, selector) {
 };
 
 
+// The site's image servers (covers and pages) answer 403 unless the request carries the site as
+// Referer. The host reads this fragment, strips it, and sends the header.
+const IMAGE_REFERER = '#referer=' + encodeURIComponent(BASE_URL + '/');
+
+function withReferer(imageUrl) {
+    return imageUrl ? imageUrl + IMAGE_REFERER : '';
+}
+
+// A search sent within about two seconds of the previous one gets a 200 with an empty body. That is
+// not "no results", so ask again. Scripts have no timer: `maxRequestsPerSecond: 1` in extension.json
+// is what spaces the attempts out until the site answers, so don't raise it without checking this.
+const SEARCH_ATTEMPTS = 4;
+
+async function fetchSearch(options) {
+    for (let attempt = 1; attempt <= SEARCH_ATTEMPTS; attempt++) {
+        const html = (await httpGet(BASE_URL + '/', options)).body;
+        if (html && html.trim()) return html;
+    }
+    throw new Error('empty search response after ' + SEARCH_ATTEMPTS + ' attempts');
+}
+
 /**
  * 1. Get Popular Manga (Hot Updates)
  */
@@ -65,7 +86,7 @@ async function getPopularManga(page) {
                 results.push({
                     title: titleEl.text.trim(),
                     url: titleEl.attr["href"],
-                    coverUrl: imgEl.attr["src"],
+                    coverUrl: withReferer(imgEl.attr["src"]),
                     status: "Ongoing",
                     description: "",
                     author: "",
@@ -119,7 +140,7 @@ async function getLatestManga(page) {
                 results.push({
                     title: titleEl.text.trim(),
                     url: titleEl.attr["href"],
-                    coverUrl: imgEl.attr["src"],
+                    coverUrl: withReferer(imgEl.attr["src"]),
                     status: statusEl ? statusEl.text.trim() : "Unknown",
                     description: descEl ? descEl.text.trim() : "",
                     author: "",
@@ -152,8 +173,7 @@ async function searchManga(query, page) {
             }
         };
 
-        const response = await httpGet(BASE_URL + '/', options);
-        const html = response.body;
+        const html = await fetchSearch(options);
 
         // Check if redirected to details page
         if (ksoupSelect(html, ".info .heading").length > 0 && ksoupSelect(html, "#book_list").length === 0) {
@@ -188,7 +208,7 @@ async function searchManga(query, page) {
                 results.push({
                     title: titleEl.text.trim(),
                     url: titleEl.attr["href"],
-                    coverUrl: imgEl.attr["src"],
+                    coverUrl: withReferer(imgEl.attr["src"]),
                     status: statusEl ? statusEl.text.trim() : "Unknown",
                     description: "",
                     author: "",
@@ -258,7 +278,7 @@ function parseMangaDetailsFromHtml(html) {
     return {
         title: titleEl ? titleEl.text.trim() : "",
         url: url,
-        coverUrl: imgEl ? imgEl.attr["src"] : "",
+        coverUrl: imgEl ? withReferer(imgEl.attr["src"]) : "",
         status: statusEl ? statusEl.text.trim() : "Unknown",
         description: descEl ? descEl.text.trim() : "",
         author: authorNames,
@@ -389,7 +409,9 @@ async function getPageList(url) {
                     .replace(/'/g, '')     // replace("'", "")
                     .replace(/\\/g, '')    // replace("\\", "")
                     .replace(/i1\./g, 'i5.'); // replace("i1.", "i5.")
-            });
+            })
+                .filter(Boolean) // the array ends with a trailing comma
+                .map(withReferer);
         }
         return [];
     } catch (error) {
